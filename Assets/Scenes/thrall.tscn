@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bi53eytsanogr"]
+
+[ext_resource type="Texture2D" uid="uid://co83o2xovln8o" path="res://icon.svg" id="1_lle6o"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ag6se"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lle6o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bjc6i"]
+radius = 63.517715
+
+[node name="Thrall" type="Node2D" unique_id=423490157]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=975298489]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1718081743]
+modulate = Color(0.52156866, 1, 0, 1)
+sprite_frames = SubResource("SpriteFrames_ag6se")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=779802069]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("CircleShape2D_bjc6i")
