@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://1d8dghogo6be"]
+
+[ext_resource type="Script" uid="uid://c12br3wfkk0tu" path="res://Assets/Scripts/Wares/Box.cs" id="1_vpanj"]
+[ext_resource type="Texture2D" uid="uid://co83o2xovln8o" path="res://icon.svg" id="2_vyw83"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t4lg"]
+size = Vector2(128, 128)
+
+[node name="Box" type="Area2D" unique_id=692862757]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_vpanj")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1087744624]
+modulate = Color(0.44544512, 0.19003358, 0, 1)
+position = Vector2(2, -1)
+texture = ExtResource("2_vyw83")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1590598451 groups=["Minion"]]
+shape = SubResource("RectangleShape2D_6t4lg")

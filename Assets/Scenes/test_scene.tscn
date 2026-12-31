@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://3nqvr6vbvj1b"]
+
+[ext_resource type="Script" uid="uid://co6xf1poaorjk" path="res://Assets/Scripts/Controllers/LevelController.cs" id="1_1trni"]
+[ext_resource type="PackedScene" uid="uid://1d8dghogo6be" path="res://Assets/Scenes/box.tscn" id="2_hvq5l"]
+[ext_resource type="PackedScene" uid="uid://bv1dttcp4onjr" path="res://Assets/Scenes/drop_off.tscn" id="3_mvfnm"]
+[ext_resource type="PackedScene" uid="uid://bi53eytsanogr" path="res://Assets/Scenes/thrall.tscn" id="4_83663"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_6t4lg"]
+vertices = PackedVector2Array(995.7422, -249.21875, 977.25, 480.71094, -499.64063, 439.28125, -473.35938, -281.78125)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-483, -292, 1006, -259, 987, 491, -510, 449)])
+
+[node name="TestScene" type="Node2D" unique_id=1471781709 node_paths=PackedStringArray("DropOffs")]
+script = ExtResource("1_1trni")
+DropOffs = [NodePath("DropOff")]
+NextLevel = ExtResource("4_83663")
+
+[node name="Box" parent="." unique_id=692862757 instance=ExtResource("2_hvq5l")]
+position = Vector2(552, 0)
+
+[node name="DropOff" parent="." unique_id=529576103 instance=ExtResource("3_mvfnm")]
+NeededWares = Array[int]([0])
+
+[node name="Thrall" parent="." unique_id=1553164966 instance=ExtResource("4_83663")]
+position = Vector2(277, 181)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=399925816]
+position = Vector2(-169, -85)
+navigation_polygon = SubResource("NavigationPolygon_6t4lg")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1809592311]
