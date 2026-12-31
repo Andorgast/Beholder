@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bi53eytsanogr"]
 
+[ext_resource type="Script" uid="uid://dhl384t4qe5b6" path="res://Assets/Scripts/Minions/Thrall.cs" id="1_bjc6i"]
 [ext_resource type="Texture2D" uid="uid://co83o2xovln8o" path="res://icon.svg" id="1_lle6o"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ag6se"]
@@ -13,18 +14,37 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_bjc6i"]
-radius = 63.517715
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6t4lg"]
+size = Vector2(128, 128)
 
-[node name="Thrall" type="Node2D" unique_id=423490157]
+[node name="Thrall" type="CharacterBody2D" unique_id=1553164966]
+motion_mode = 1
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=975298489]
+[node name="Script" type="Node2D" parent="." unique_id=918426 node_paths=PackedStringArray("CharacterBody2D", "NavAgent", "Timer", "Area2D")]
+script = ExtResource("1_bjc6i")
+CharacterBody2D = NodePath("..")
+NavAgent = NodePath("../NavigationAgent2D")
+Timer = NodePath("../Timer")
+MinionTypes = 1
+Area2D = NodePath("../Area2D")
+Moving = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1718081743]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=705184675]
 modulate = Color(0.52156866, 1, 0, 1)
 sprite_frames = SubResource("SpriteFrames_ag6se")
 autoplay = "default"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=779802069]
-position = Vector2(-0.5, -0.5)
-shape = SubResource("CircleShape2D_bjc6i")
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1417369387]
+simplify_path = true
+debug_enabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=406572440]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=88725774 groups=["Minion"]]
+shape = SubResource("RectangleShape2D_6t4lg")
+
+[node name="Timer" type="Timer" parent="." unique_id=1869348465]
+wait_time = 0.3
+autostart = true
